@@ -22,7 +22,7 @@ First launch asks for a public `*.edupage.org` school address and time zone; no 
 
 ## Build
 
-Use JDK 17 and the Android SDK. Install platform 37.0 and build tools 36.0.0. Set `ANDROID_HOME`, or add `sdk.dir` to an untracked `local.properties` file.
+Use JDK 17 and the Android SDK. Install platform 37.2 and build tools 36.0.0. Set `ANDROID_HOME`, or add `sdk.dir` to an untracked `local.properties` file.
 
 ```sh
 ./gradlew testDebugUnitTest lintDebug assembleDebug assembleRelease

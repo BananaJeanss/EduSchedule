@@ -23,17 +23,18 @@ jobs:
           distribution: temurin
           java-version: '17'
       - uses: android-actions/setup-android@be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd # v4.0.4
-      - run: sdkmanager 'platforms;android-37.0' 'build-tools;36.0.0'
+      - run: sdkmanager 'platforms;android-37.2' 'build-tools;36.0.0'
       - name: Prepare CodeQL Kotlin compatibility build
         shell: bash
         run: |
           set -euo pipefail
-          # The project and all shipping builds stay on patched Kotlin 2.4.20.
-          # CodeQL bundle 2.27.0 currently rejects 2.4.20, so only this ephemeral
-          # analysis workspace compiles with 2.4.10. Gradle caches are disabled
-          # below, and no artifact from this compatibility build is published.
-          grep -qx 'kotlin = "2.4.20"' gradle/libs.versions.toml
-          sed -i 's/^kotlin = "2\.4\.20"$/kotlin = "2.4.10"/' gradle/libs.versions.toml
+          # The project and all shipping builds keep the catalog's Kotlin version.
+          # The CodeQL Kotlin extractor currently rejects newer Kotlin releases,
+          # so only this ephemeral analysis workspace compiles with 2.4.10.
+          # Gradle caches are disabled below, and no artifact from this
+          # compatibility build is published.
+          grep -Eq '^kotlin = "[0-9]+\.[0-9]+\.[0-9]+"$' gradle/libs.versions.toml
+          sed -i -E 's/^kotlin = "[0-9]+\.[0-9]+\.[0-9]+"$/kotlin = "2.4.10"/' gradle/libs.versions.toml
       - uses: github/codeql-action/init@33d7b85da1a04171e211befe2c739303b9a4c066 # v4
         with:
           languages: java-kotlin

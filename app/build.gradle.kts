@@ -2,6 +2,7 @@ plugins { alias(libs.plugins.android.application); alias(libs.plugins.kotlin.com
 android {
     namespace = "dev.bananajeans.eduschedule"
     compileSdk = 37
+    compileSdkMinor = 2
     defaultConfig {
         applicationId = "dev.bananajeans.eduschedule"
         minSdk = 26

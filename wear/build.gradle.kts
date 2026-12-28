@@ -5,6 +5,7 @@ plugins {
 android {
     namespace = "dev.bananajeans.eduschedule.wear"
     compileSdk = 37
+    compileSdkMinor = 2
     defaultConfig {
         applicationId = "dev.bananajeans.eduschedule"
         minSdk = 30
