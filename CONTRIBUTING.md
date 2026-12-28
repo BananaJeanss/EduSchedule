@@ -11,7 +11,7 @@ Thanks for helping improve EduSchedule.
 
 ## Development setup
 
-Use JDK 17 and an Android SDK with platform 37.0 and build tools 36.0.0.
+Use JDK 17 and an Android SDK with platform 37.2 and build tools 36.0.0.
 
 Run before opening a pull request:
 
