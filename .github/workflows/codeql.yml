@@ -35,7 +35,7 @@ jobs:
           # compatibility build is published.
           grep -Eq '^kotlin = "[0-9]+\.[0-9]+\.[0-9]+"$' gradle/libs.versions.toml
           sed -i -E 's/^kotlin = "[0-9]+\.[0-9]+\.[0-9]+"$/kotlin = "2.4.10"/' gradle/libs.versions.toml
-      - uses: github/codeql-action/init@33d7b85da1a04171e211befe2c739303b9a4c066 # v4
+      - uses: github/codeql-action/init@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4
         with:
           languages: java-kotlin
           build-mode: manual
